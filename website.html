@@ -1,0 +1,1766 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hacktopus ’27 — 36-Hour Flagship Hackathon | GDG GLA University, Mathura</title>
+  <meta name="description" content="Hacktopus is a 36-hour flagship hackathon organized by Google Developer Group (GDG) — GLA University, Mathura at AB-12. ₹2,00,000 Prize Pool." />
+
+  <!-- Google Fonts: Newsreader (Exposure Serif), Inter (ABC Oracle), DM Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@300;400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            primary: '#0b0b0b',
+            obsidian: '#07090e',
+            'obsidian-card': '#11141d',
+            'obsidian-border': '#222738',
+            canvas: '#ffffff',
+            smoke: '#282828',
+            ink: '#000000',
+            'ink-soft': '#262626',
+            'ink-muted': '#7f7f7f',
+            'ink-inactive': '#6f6f6f',
+            'ink-subtle': '#999999',
+            'ink-eyebrow': '#9f9f9f',
+            'surface-track': '#f7f7f7',
+            'surface-toggle': '#f4f4f4',
+            hairline: '#e3e3e3',
+            'key-border': '#d2d2d2',
+            gdg: {
+              blue: '#4285F4',
+              red: '#EA4335',
+              yellow: '#FBBC05',
+              green: '#34A853'
+            }
+          },
+          fontFamily: {
+            serif: ['"Newsreader"', 'Georgia', 'serif'],
+            sans: ['"Inter"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            mono: ['"DM Mono"', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      --bg-canvas: #ffffff;
+      --text-main: #000000;
+      --text-soft: #262626;
+      --text-muted: #7f7f7f;
+      --surface-card: #f7f7f7;
+      --border-hairline: #e3e3e3;
+      --scallop-color: #ffffff;
+    }
+
+    html.dark {
+      --bg-canvas: #07090e;
+      --text-main: #f3f5f8;
+      --text-soft: #ffffff;
+      --text-muted: #94a3b8;
+      --surface-card: #11141d;
+      --border-hairline: #1e2433;
+      --scallop-color: #07090e;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-weight: 300;
+      background-color: var(--bg-canvas);
+      color: var(--text-main);
+      transition: background-color 0.45s cubic-bezier(0.22, 1, 0.36, 1), color 0.45s ease;
+      padding-bottom: 130px;
+      overflow-x: hidden;
+    }
+
+    /* Arc Typography Scale */
+    .arc-display {
+      font-family: 'Newsreader', serif;
+      font-weight: 600;
+      font-size: clamp(3.2rem, 7.5vw, 5.25rem);
+      line-height: 1.05;
+      letter-spacing: -0.055em;
+    }
+
+    .arc-heading-lg {
+      font-family: 'Newsreader', serif;
+      font-weight: 600;
+      font-size: clamp(2.5rem, 5vw, 4.1rem);
+      line-height: 1.1;
+      letter-spacing: -0.05em;
+    }
+
+    .arc-heading-md {
+      font-family: 'Newsreader', serif;
+      font-weight: 600;
+      font-size: clamp(1.75rem, 3.2vw, 2.75rem);
+      line-height: 1.15;
+      letter-spacing: -0.04em;
+    }
+
+    .arc-mono-eyebrow {
+      font-family: 'DM Mono', monospace;
+      font-size: 12.5px;
+      letter-spacing: 1.85px;
+      text-transform: uppercase;
+    }
+
+    /* Scalloped Perforated Tear Edge (Adapts to Light & Dark Mode!) */
+    .scallop-divider {
+      position: relative;
+      width: 100%;
+      height: 28px;
+      background-color: #0b0b0b;
+      overflow: hidden;
+    }
+    .scallop-divider::after {
+      content: "";
+      position: absolute;
+      bottom: -14px;
+      left: 0;
+      right: 0;
+      height: 28px;
+      background-image: radial-gradient(circle at 14px 14px, var(--scallop-color) 14px, transparent 15px);
+      background-size: 32px 28px;
+      background-repeat: repeat-x;
+      transition: background-image 0.45s ease;
+    }
+
+    /* Key Chip */
+    .key-chip {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--bg-canvas);
+      color: var(--text-main);
+      border: 1px solid #d2d2d2;
+      border-bottom-width: 3px;
+      border-radius: 6px;
+      padding: 0px 7px 1px 7px;
+      height: 24px;
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      font-weight: 500;
+      user-select: none;
+    }
+    html.dark .key-chip {
+      background-color: #161b26;
+      border-color: #333c4d;
+      color: #e2e8f0;
+    }
+
+    /* =================================================================
+       SCROLL REVEAL ANIMATION SYSTEM
+       ================================================================= */
+    .reveal-on-scroll {
+      opacity: 0;
+      transform: translateY(44px) scale(0.98);
+      transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+                  transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: opacity, transform;
+    }
+    .reveal-on-scroll.is-visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+    .delay-100 { transition-delay: 100ms; }
+    .delay-200 { transition-delay: 200ms; }
+    .delay-300 { transition-delay: 300ms; }
+
+    /* =================================================================
+       LIQUID COLOR-FILL PRIZE PODIUM CARDS (1ST, 2ND, 3RD)
+       ================================================================= */
+    .prize-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 32px;
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.4s ease;
+      z-index: 1;
+    }
+
+    /* Liquid Fill Pseudo-Layer rising from bottom on hover */
+    .prize-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      transform: translateY(101%);
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: -1;
+    }
+
+    /* Shimmering Diagonal Glint on Hover */
+    .prize-card::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 80%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.24), transparent);
+      transform: skewX(-20deg);
+      transition: left 0.75s ease;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .prize-card:hover {
+      transform: translateY(-14px) scale(1.015);
+    }
+    .prize-card:hover::before {
+      transform: translateY(0%);
+    }
+    .prize-card:hover::after {
+      left: 140%;
+    }
+
+    /* 1st Place: Liquid Royal Gold / Amber Fill */
+    .prize-card-1::before {
+      background: linear-gradient(135deg, #f59e0b 0%, #ea580c 55%, #b45309 100%);
+    }
+    .prize-card-1:hover {
+      box-shadow: 0 28px 60px -12px rgba(245, 158, 11, 0.45);
+      border-color: #fbbf24 !important;
+    }
+
+    /* 2nd Place: Liquid Electric GDG Blue Fill */
+    .prize-card-2::before {
+      background: linear-gradient(135deg, #2563eb 0%, #4285F4 55%, #1d4ed8 100%);
+    }
+    .prize-card-2:hover {
+      box-shadow: 0 28px 60px -12px rgba(66, 133, 244, 0.45);
+      border-color: #60a5fa !important;
+    }
+
+    /* 3rd Place: Liquid Emerald GDG Green Fill */
+    .prize-card-3::before {
+      background: linear-gradient(135deg, #059669 0%, #34A853 55%, #047857 100%);
+    }
+    .prize-card-3:hover {
+      box-shadow: 0 28px 60px -12px rgba(52, 168, 83, 0.45);
+      border-color: #34d399 !important;
+    }
+
+    /* Invert text colors smoothly when prize box fills with color */
+    .prize-card:hover .prize-title,
+    .prize-card:hover .prize-desc,
+    .prize-card:hover .prize-eyebrow,
+    .prize-card:hover .prize-footer-text,
+    .prize-card:hover .prize-amount {
+      color: #ffffff !important;
+    }
+    .prize-card:hover .prize-badge {
+      background-color: rgba(255, 255, 255, 0.22) !important;
+      color: #ffffff !important;
+      border-color: rgba(255, 255, 255, 0.4) !important;
+    }
+    .prize-card:hover .prize-icon-ring {
+      transform: scale(1.15) rotate(8deg);
+      background-color: rgba(255, 255, 255, 0.2) !important;
+      color: #ffffff !important;
+    }
+    .prize-card:hover .prize-divider {
+      border-color: rgba(255, 255, 255, 0.25) !important;
+    }
+
+    /* =================================================================
+       HORIZONTAL INFINITE SPONSOR MARQUEE
+       ================================================================= */
+    @keyframes marquee-left {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+    @keyframes marquee-right {
+      0% { transform: translateX(-50%); }
+      100% { transform: translateX(0%); }
+    }
+    .animate-marquee-left {
+      display: flex;
+      width: max-content;
+      animation: marquee-left 34s linear infinite;
+    }
+    .animate-marquee-right {
+      display: flex;
+      width: max-content;
+      animation: marquee-right 38s linear infinite;
+    }
+    .marquee-container:hover .animate-marquee-left,
+    .marquee-container:hover .animate-marquee-right {
+      animation-play-state: paused;
+    }
+
+    /* =================================================================
+       PAINTERLY MEDIA FRAMES & INTERACTIVE CARDS
+       ================================================================= */
+    .media-frame-painterly {
+      border-radius: 32px;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+    }
+    .cropped-browser-window {
+      position: absolute;
+      bottom: -14px;
+      right: -14px;
+      width: 88%;
+      height: 82%;
+      border-top-left-radius: 20px;
+      box-shadow: -12px -12px 36px rgba(0, 0, 0, 0.14);
+      padding: 22px;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .media-frame-painterly:hover .cropped-browser-window {
+      transform: translate(-8px, -8px);
+    }
+
+    /* Interactive Spotlight Card for Problem Statements & GDG Team */
+    .interactive-card {
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+    .interactive-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 40px -15px rgba(66, 133, 244, 0.18);
+    }
+    .interactive-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(400px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(66, 133, 244, 0.11), transparent 40%);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+    }
+    .interactive-card:hover::before {
+      opacity: 1;
+    }
+
+    /* Expandable Hero Letter & FAQ */
+    #manifesto-letter {
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      transition: max-height 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease, margin 0.4s ease;
+    }
+    #manifesto-letter.expanded {
+      max-height: 920px;
+      opacity: 1;
+      margin-top: 36px;
+    }
+    .faq-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s cubic-bezier(0.22, 1, 0.36, 1), padding 0.3s ease;
+    }
+    .faq-item.open .faq-content {
+      max-height: 420px;
+      padding-top: 24px;
+      padding-bottom: 28px;
+    }
+    .faq-item.open .faq-chevron {
+      transform: rotate(180deg);
+    }
+
+    /* Floating Ambient Glow Orbs in Hero */
+    @keyframes float-slow {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(25px, -20px) scale(1.08); }
+    }
+    .hero-orb {
+      animation: float-slow 11s ease-in-out infinite;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, ::before, ::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body class="selection:bg-gdg-blue selection:text-white">
+
+  <!-- TOP 4-COLOR GOOGLE SCROLL PROGRESS BAR -->
+  <div class="fixed top-0 left-0 right-0 h-[3px] z-50 bg-transparent pointer-events-none">
+    <div id="scroll-progress" class="h-full w-0 bg-gradient-to-r from-gdg-blue via-gdg-red via-gdg-yellow to-gdg-green transition-all duration-75"></div>
+  </div>
+
+  <!-- =====================================================================
+       1. HERO BAND (ARC FAREWELL BLACK #0B0B0B + AMBIENT GLOW + SIGNATURES)
+       ===================================================================== -->
+  <header class="relative bg-primary text-white pt-10 pb-24 px-6 overflow-hidden">
+    
+    <!-- Ambient Bioluminescent Google-Hued Glow Orbs -->
+    <div class="hero-orb pointer-events-none absolute -top-24 left-1/4 w-96 h-96 rounded-full bg-gdg-blue/15 blur-[120px]" aria-hidden="true"></div>
+    <div class="hero-orb pointer-events-none absolute top-40 right-1/4 w-80 h-80 rounded-full bg-gdg-red/10 blur-[110px]" style="animation-delay: -4s;" aria-hidden="true"></div>
+
+    <!-- Scattered Faint Background Signatures & Coordinates (Arc Signature Field) -->
+    <div class="pointer-events-none select-none absolute inset-0 opacity-[0.07] overflow-hidden font-serif italic text-white text-xl leading-none" aria-hidden="true">
+      <span class="absolute top-12 left-[6%] -rotate-6">gdg.glau.in // AB-12</span>
+      <span class="absolute top-24 right-[9%] rotate-3">36:00:00_continuous_sprint</span>
+      <span class="absolute top-48 left-[15%] rotate-2">Mathura // 27.6057° N, 77.5933° E</span>
+      <span class="absolute bottom-28 left-[8%] -rotate-3">commit_01 // Feb 15 09:00 AM IST</span>
+      <span class="absolute top-36 right-[20%] -rotate-12">Google Developer Group</span>
+      <span class="absolute bottom-16 right-[12%] rotate-6">GLA University Campus</span>
+      <span class="absolute top-72 left-[4%] rotate-12">₹2,00,000 Prize Pool</span>
+      <span class="absolute bottom-44 right-[5%] -rotate-6">Hacktopus_v2027.0</span>
+    </div>
+
+    <!-- Top Utility Bar inside Hero (Club Badge + Dark Mode Toggle) -->
+    <div class="max-w-[1069px] mx-auto relative z-20 flex items-center justify-between mb-14">
+      <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/[0.07] border border-white/10">
+        <span class="flex items-center gap-1" aria-hidden="true">
+          <span class="w-2 h-2 rounded-full bg-gdg-blue"></span>
+          <span class="w-2 h-2 rounded-full bg-gdg-red"></span>
+          <span class="w-2 h-2 rounded-full bg-gdg-yellow"></span>
+          <span class="w-2 h-2 rounded-full bg-gdg-green"></span>
+        </span>
+        <span class="font-mono text-[11px] tracking-[1.5px] uppercase text-white/85">
+          GDG on Campus • GLA University
+        </span>
+      </div>
+
+      <!-- Dark / Light Mode Toggle Button -->
+      <button
+        id="theme-toggle-hero"
+        type="button"
+        onclick="toggleTheme()"
+        class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/[0.08] hover:bg-white/[0.15] border border-white/15 text-xs font-mono uppercase tracking-wider text-white transition-all"
+        aria-label="Toggle Dark or Light Mode"
+      >
+        <span id="theme-icon">🌙</span>
+        <span id="theme-label">Dark Mode</span>
+        <span class="hidden sm:inline-block px-1.5 py-0.5 text-[10px] bg-white/10 rounded">D</span>
+      </button>
+    </div>
+
+    <!-- Hero Centerpiece -->
+    <div class="max-w-[1069px] mx-auto relative z-10 flex flex-col items-center text-center">
+      
+      <p class="arc-mono-eyebrow text-gdg-blue mb-4">FLAGSHIP 36-HOUR HACKATHON • ACADEMIC BLOCK 12</p>
+
+      <h1 class="arc-display text-white max-w-4xl mb-6">
+        Hacktopus ’27
+      </h1>
+
+      <p class="text-[22px] md:text-[28px] font-light tracking-[-0.04em] text-white/95 leading-snug max-w-2xl mb-4">
+        Eight tracks of innovation. 36 hours of non-stop engineering at <span class="underline decoration-gdg-blue decoration-2 underline-offset-4">GLA University, Mathura</span>.
+      </p>
+
+      <p class="text-[17px] md:text-[19px] font-light tracking-[-0.02em] text-[#919191] max-w-[630px] leading-[28px] mb-10">
+        February 15–18, 2027 • 09:00 AM IST • ₹2,00,000 Prize Pool • ₹59 Team Pass (1–4 Members). Registration opens December 25, 2026.
+      </p>
+
+      <!-- Live Countdown Pill to Dec 25, 2026 09:00 AM IST -->
+      <div class="grid grid-cols-4 gap-3 sm:gap-5 bg-white/[0.04] backdrop-blur-md border border-white/10 rounded-3xl px-6 py-5 mb-10 max-w-lg w-full shadow-2xl" role="timer">
+        <div class="flex flex-col items-center">
+          <span id="cd-days" class="font-serif text-3xl sm:text-4xl font-semibold text-white">18</span>
+          <span class="font-mono text-[10px] tracking-[1.8px] uppercase text-[#919191] mt-1">Days</span>
+        </div>
+        <div class="flex flex-col items-center border-l border-white/10">
+          <span id="cd-hours" class="font-serif text-3xl sm:text-4xl font-semibold text-white">19</span>
+          <span class="font-mono text-[10px] tracking-[1.8px] uppercase text-[#919191] mt-1">Hours</span>
+        </div>
+        <div class="flex flex-col items-center border-l border-white/10">
+          <span id="cd-mins" class="font-serif text-3xl sm:text-4xl font-semibold text-white">59</span>
+          <span class="font-mono text-[10px] tracking-[1.8px] uppercase text-[#919191] mt-1">Mins</span>
+        </div>
+        <div class="flex flex-col items-center border-l border-white/10">
+          <span id="cd-secs" class="font-serif text-3xl sm:text-4xl font-semibold text-gdg-yellow">44</span>
+          <span class="font-mono text-[10px] tracking-[1.8px] uppercase text-[#919191] mt-1">Secs</span>
+        </div>
+      </div>
+
+      <!-- Hero Actions -->
+      <div class="flex flex-wrap items-center justify-center gap-4">
+        <button
+          id="toggle-letter-btn"
+          type="button"
+          aria-expanded="false"
+          aria-controls="manifesto-letter"
+          class="inline-flex items-center gap-2.5 bg-smoke hover:bg-[#383838] text-white text-[16px] font-normal rounded-[60px] px-7 h-[52px] transition-all duration-200 border border-white/10"
+        >
+          <span>Read official club invitation</span>
+          <svg id="letter-chevron" class="w-4 h-4 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+          </svg>
+        </button>
+
+        <button
+          type="button"
+          onclick="openNotifyModal('Registration Portal Launch (Dec 25)')"
+          class="inline-flex items-center gap-2.5 bg-white text-black hover:bg-white/90 text-[16px] font-medium rounded-[60px] px-7 h-[52px] transition-all duration-200 shadow-lg"
+        >
+          <span>Pre-Register Alert (₹59 Pass)</span>
+          <span class="text-xs font-mono px-2 py-0.5 rounded-full bg-black/10">25 DEC</span>
+        </button>
+      </div>
+
+      <!-- Unfolding Announcement Letter (Arc `announcement-letter`) -->
+      <div id="manifesto-letter" class="w-full max-w-[615px] text-left border-t border-white/15">
+        <div class="pt-9 pb-4 space-y-5 text-[18px] leading-[28.4px] tracking-[-0.02em] text-white/85 font-light">
+          <h2 class="font-serif text-[32px] sm:text-[36px] leading-[1.2] text-white mb-3">
+            From blank repository to production in 36 hours.
+          </h2>
+          <p>
+            On <strong>February 15, 2027 at 09:00 AM IST</strong>, Google Developer Group (GDG) — GLA University, Mathura opens the doors of <strong>Academic Block 12 (AB-12)</strong> for Hacktopus ’27.
+          </p>
+          <p>
+            Whether you compete solo or bring a 4-person engineering squad, you’ll battle across three rigorous elimination stages—starting with an online PPT blueprint on February 12 and culminating in a 36-hour offline build marathon and live stage pitch for the <strong>₹2,00,000 Prize Pool</strong>.
+          </p>
+          <div class="pt-6 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <p class="arc-mono-eyebrow text-white/50 mb-1">SIGNED BY</p>
+              <p class="font-serif italic text-2xl text-white">Google Developer Group — GLA University</p>
+            </div>
+            <div class="font-mono text-xs text-gdg-green">
+              ● AB-12 COMMAND READY
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- Scalloped Perforated Tear Edge -->
+  <div class="scallop-divider" aria-hidden="true"></div>
+
+  <!-- =====================================================================
+       2. STICKY FROSTED PILL NAVIGATION BAR + THEME SWITCHER
+       ===================================================================== -->
+  <div class="sticky top-4 z-40 px-4 mt-6 flex justify-center">
+    <nav aria-label="Section navigation" class="bg-[#f7f7f7]/90 dark:bg-[#11141d]/90 backdrop-blur-xl border border-black/10 dark:border-white/10 shadow-lg h-[48px] p-[4px] rounded-full inline-flex items-center gap-1 overflow-x-auto max-w-full">
+      <a href="#overview" class="nav-pill bg-primary dark:bg-white text-white dark:text-black text-[14px] font-normal rounded-full px-4 h-[40px] inline-flex items-center whitespace-nowrap transition-all">
+        Overview
+      </a>
+      <a href="#timeline" class="nav-pill text-ink-inactive dark:text-slate-400 hover:text-ink dark:hover:text-white text-[14px] rounded-full px-4 h-[40px] inline-flex items-center whitespace-nowrap transition-all">
+        Timeline
+      </a>
+      <a href="#prizes" class="nav-pill text-ink-inactive dark:text-slate-400 hover:text-ink dark:hover:text-white text-[14px] rounded-full px-4 h-[40px] inline-flex items-center whitespace-nowrap transition-all">
+        ₹2L Prizes
+      </a>
+      <a href="#problems" class="nav-pill text-ink-inactive dark:text-slate-400 hover:text-ink dark:hover:text-white text-[14px] rounded-full px-4 h-[40px] inline-flex items-center whitespace-nowrap transition-all">
+        Problems
+      </a>
+      <a href="#sponsors" class="nav-pill text-ink-inactive dark:text-slate-400 hover:text-ink dark:hover:text-white text-[14px] rounded-full px-4 h-[40px] inline-flex items-center whitespace-nowrap transition-all">
+        Sponsors
+      </a>
+      <a href="#team" class="nav-pill text-ink-inactive dark:text-slate-400 hover:text-ink dark:hover:text-white text-[14px] rounded-full px-4 h-[40px] inline-flex items-center whitespace-nowrap transition-all">
+        GDG Team
+      </a>
+      <a href="#faq" class="nav-pill text-ink-inactive dark:text-slate-400 hover:text-ink dark:hover:text-white text-[14px] rounded-full px-4 h-[40px] inline-flex items-center whitespace-nowrap transition-all">
+        FAQ
+      </a>
+      <button
+        type="button"
+        onclick="toggleTheme()"
+        title="Switch Theme (Press D)"
+        class="ml-1 w-[40px] h-[40px] rounded-full bg-black/5 dark:bg-white/10 flex items-center justify-center text-sm shrink-0 hover:scale-105 transition-transform"
+      >
+        <span id="nav-theme-icon">🌙</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- =====================================================================
+       3. SECTION 01: OVERVIEW & LOGISTICS BENTO
+       ===================================================================== -->
+  <main class="max-w-[1069px] mx-auto px-6">
+
+    <section id="overview" class="pt-[96px] md:pt-[116px]">
+      <div class="reveal-on-scroll max-w-[680px] mx-auto text-center mb-16">
+        <p class="arc-mono-eyebrow text-gdg-blue mb-3">01 // EVENT ARCHITECTURE</p>
+        <h2 class="arc-heading-lg text-ink-soft dark:text-white mb-5">Engineered for high-output teams.</h2>
+        <p class="text-[20px] leading-[30px] tracking-[-0.03em] text-ink-muted dark:text-slate-400 font-light">
+          Everything you need to know about the 36-hour sprint at GLA University before registrations open on December 25.
+        </p>
+      </div>
+
+      <!-- Two-Column Arc Painterly Feature Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-[64px] items-start">
+        
+        <!-- Card 1: Venue AB-12 -->
+        <article class="reveal-on-scroll delay-100 flex flex-col">
+          <div class="media-frame-painterly h-[350px] sm:h-[378px] w-full mb-7" style="background: linear-gradient(135deg, #dbeafe 0%, #ede9fe 52%, #fce7f3 100%);">
+            <div class="p-6 flex items-center justify-between">
+              <span class="arc-mono-eyebrow !text-black/60">VENUE // GLA UNIVERSITY</span>
+              <span class="px-3 py-1 rounded-full bg-black/10 text-black font-mono text-xs">MATHURA, UP</span>
+            </div>
+            <div class="cropped-browser-window bg-white dark:bg-[#11141d] border-t border-l border-black/10 dark:border-white/10 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center gap-2 mb-4">
+                  <span class="px-2.5 py-0.5 rounded-full bg-gdg-blue text-white font-mono text-[11px]">OFFLINE FINALS</span>
+                  <span class="font-mono text-xs text-ink-muted dark:text-slate-400">09:00 AM IST</span>
+                </div>
+                <h3 class="font-serif text-3xl font-semibold text-ink-soft dark:text-white tracking-tight mb-2">
+                  Academic Block 12 (AB-12)
+                </h3>
+                <p class="text-[15px] text-ink-muted dark:text-slate-400 leading-relaxed">
+                  17km Stone, NH-19, Mathura-Delhi Road, Chaumuhan, Mathura, Uttar Pradesh 281406.
+                </p>
+              </div>
+              <div class="pt-4 border-t border-hairline dark:border-white/10 flex items-center justify-between text-xs font-mono text-ink-subtle dark:text-slate-400">
+                <span>HIGH-SPEED LABS & POWER</span>
+                <span>FEB 15–18, 2027</span>
+              </div>
+            </div>
+          </div>
+          <h3 class="arc-heading-md text-ink-soft dark:text-white mb-3">36 hours inside AB-12.</h3>
+          <p class="text-[18px] md:text-[19px] leading-[29px] text-ink-muted dark:text-slate-400 font-light">
+            Shortlisted teams from Round 1 converge at <strong>GLA University (AB-12)</strong> on February 15 at 09:00 AM IST for a continuous 36-hour coding marathon, mentor reviews, and stage pitches.
+          </p>
+        </article>
+
+        <!-- Card 2: ₹59 Pass, 1-4 Squad, No Food Policy -->
+        <article class="reveal-on-scroll delay-200 flex flex-col">
+          <div class="media-frame-painterly h-[350px] sm:h-[378px] w-full mb-7" style="background: linear-gradient(135deg, #dcfce7 0%, #fef3c7 55%, #e0e7ff 100%);">
+            <div class="p-6 flex items-center justify-between">
+              <span class="arc-mono-eyebrow !text-black/60">PASS & LOGISTICS</span>
+              <span class="px-3 py-1 rounded-full bg-black/10 text-black font-mono text-xs">1–4 MEMBERS</span>
+            </div>
+            <div class="cropped-browser-window bg-white dark:bg-[#11141d] border-t border-l border-black/10 dark:border-white/10 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-4">
+                  <span class="px-2.5 py-0.5 rounded-full bg-gdg-green/15 text-gdg-green font-mono text-[11px] font-medium">SQUAD SIZE: 1–4</span>
+                  <span class="font-serif text-2xl font-semibold text-ink dark:text-white">₹59 <span class="text-xs font-mono text-ink-muted font-normal">/ pass</span></span>
+                </div>
+                <div class="space-y-2.5 mt-3">
+                  <div class="flex items-center justify-between text-sm border-b border-hairline dark:border-white/10 pb-2">
+                    <span class="text-ink-muted dark:text-slate-400">Team Composition</span>
+                    <span class="font-medium text-ink dark:text-white">1 to 4 Builders</span>
+                  </div>
+                  <div class="flex items-center justify-between text-sm border-b border-hairline dark:border-white/10 pb-2">
+                    <span class="text-ink-muted dark:text-slate-400">Registration Fee</span>
+                    <span class="font-medium text-ink dark:text-white">₹59 Flat</span>
+                  </div>
+                  <div class="flex items-center justify-between text-sm pb-1">
+                    <span class="text-ink-muted dark:text-slate-400">Meals & Catering</span>
+                    <span class="font-mono text-xs px-2.5 py-0.5 rounded bg-amber-500/15 text-amber-600 dark:text-amber-400">No Food Included</span>
+                  </div>
+                </div>
+              </div>
+              <div class="pt-3 border-t border-hairline dark:border-white/10 flex items-center justify-between text-xs font-mono text-ink-subtle dark:text-slate-400">
+                <span>CAMPUS CAFETERIAS ACCESSIBLE</span>
+                <span>ROUND 1: PPT</span>
+              </div>
+            </div>
+          </div>
+          <h3 class="arc-heading-md text-ink-soft dark:text-white mb-3">₹59 entry. Transparent rules.</h3>
+          <p class="text-[18px] md:text-[19px] leading-[29px] text-ink-muted dark:text-slate-400 font-light">
+            Register solo or with up to 4 members for <strong>₹59</strong>. Please note that <strong>food is not included</strong> in the registration fee; campus food courts and canteens around AB-12 are open for self-paid meals.
+          </p>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         4. SECTION 02: INTERACTIVE SCROLL-DRAWING TIMELINE
+         ===================================================================== -->
+    <section id="timeline" class="pt-[120px] md:pt-[150px]">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+        
+        <!-- Left Sticky Header -->
+        <div class="lg:col-span-5 lg:sticky lg:top-24 reveal-on-scroll">
+          <p class="arc-mono-eyebrow text-gdg-red mb-3">02 // MASTER SCHEDULE</p>
+          <h2 class="arc-heading-lg text-ink-soft dark:text-white mb-4">Timeline</h2>
+          <p class="text-[18px] leading-[28px] text-ink-muted dark:text-slate-400 font-light mb-6">
+            Watch the rail illuminate as you scroll. All milestones trigger at <strong>09:00 AM IST</strong> unless specified.
+          </p>
+
+          <!-- Filter Buttons -->
+          <div class="bg-surface-toggle dark:bg-[#11141d] p-[4px] rounded-full inline-flex items-center gap-1 border border-black/5 dark:border-white/10">
+            <button type="button" data-filter="all" class="tl-filter-btn bg-primary dark:bg-white text-white dark:text-black text-[13px] rounded-full px-3.5 h-[32px] transition-all">
+              All 8 Stages
+            </button>
+            <button type="button" data-filter="online" class="tl-filter-btn text-ink-inactive dark:text-slate-400 hover:text-ink dark:hover:text-white text-[13px] rounded-full px-3.5 h-[32px] transition-all">
+              Online Phase
+            </button>
+            <button type="button" data-filter="campus" class="tl-filter-btn text-ink-inactive dark:text-slate-400 hover:text-ink dark:hover:text-white text-[13px] rounded-full px-3.5 h-[32px] transition-all">
+              AB-12 Campus
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Animated Rail List -->
+        <div id="timeline-container" class="lg:col-span-7 relative pl-8 sm:pl-[68px]">
+          <!-- Background Grey Rail -->
+          <div class="absolute left-[13px] sm:left-[28px] top-2 bottom-10 w-[2px] bg-timeline-rail dark:bg-slate-800" aria-hidden="true"></div>
+          <!-- Foreground Self-Drawing Gradient Laser Rail -->
+          <div id="timeline-laser" class="absolute left-[13px] sm:left-[28px] top-2 w-[2px] h-0 bg-gradient-to-b from-gdg-blue via-gdg-red to-gdg-yellow transition-all duration-150" aria-hidden="true"></div>
+
+          <!-- Stage 1 -->
+          <div data-phase="online" class="timeline-node reveal-on-scroll relative pb-[44px] group">
+            <span class="w-[13px] h-[13px] rounded-full bg-gdg-blue absolute -left-[25px] sm:-left-[45px] top-2 ring-4 ring-white dark:ring-[#07090e] transition-transform group-hover:scale-125"></span>
+            <div class="p-5 rounded-2xl bg-surface-track/70 dark:bg-[#11141d] border border-hairline dark:border-white/10 group-hover:border-gdg-blue transition-colors">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                <h3 class="text-[19px] font-medium text-ink dark:text-white">25 Dec 2026 — Registration Starts</h3>
+                <span class="font-mono text-xs px-2.5 py-0.5 rounded-full bg-gdg-blue/10 text-gdg-blue">09:00 AM IST</span>
+              </div>
+              <p class="text-[16px] text-ink-muted dark:text-slate-400 font-light">
+                Portal opens for teams of 1–4 members. Lock in your team slot with the ₹59 registration pass.
+              </p>
+            </div>
+          </div>
+
+          <!-- Stage 2 -->
+          <div data-phase="online" class="timeline-node reveal-on-scroll relative pb-[44px] group">
+            <span class="w-[13px] h-[13px] rounded-full bg-timeline-rail dark:bg-slate-600 group-hover:bg-gdg-blue absolute -left-[25px] sm:-left-[45px] top-2 ring-4 ring-white dark:ring-[#07090e] transition-all group-hover:scale-125"></span>
+            <div class="p-5 rounded-2xl bg-surface-track/70 dark:bg-[#11141d] border border-hairline dark:border-white/10 group-hover:border-gdg-blue transition-colors">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                <h3 class="text-[19px] font-medium text-ink dark:text-white">10 Feb 2027 — Last Date of Registration</h3>
+                <span class="font-mono text-xs text-ink-eyebrow">11:59 PM IST</span>
+              </div>
+              <p class="text-[16px] text-ink-muted dark:text-slate-400 font-light">
+                Final deadline to complete team registration and lock member rosters.
+              </p>
+            </div>
+          </div>
+
+          <!-- Stage 3 -->
+          <div data-phase="online" class="timeline-node reveal-on-scroll relative pb-[44px] group">
+            <span class="w-[13px] h-[13px] rounded-full bg-timeline-rail dark:bg-slate-600 group-hover:bg-gdg-red absolute -left-[25px] sm:-left-[45px] top-2 ring-4 ring-white dark:ring-[#07090e] transition-all group-hover:scale-125"></span>
+            <div class="p-5 rounded-2xl bg-surface-track/70 dark:bg-[#11141d] border border-hairline dark:border-white/10 group-hover:border-gdg-red transition-colors">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                <h3 class="text-[19px] font-medium text-ink dark:text-white">12 Feb 2027 — Round 1 [Online PPT Submission]</h3>
+                <span class="font-mono text-xs px-2.5 py-0.5 rounded-full bg-gdg-red/10 text-gdg-red">09:00 AM IST</span>
+              </div>
+              <p class="text-[16px] text-ink-muted dark:text-slate-400 font-light">
+                Submit your project presentation (PPT) online covering problem statement, architecture, and proposed solution.
+              </p>
+            </div>
+          </div>
+
+          <!-- Stage 4 -->
+          <div data-phase="online" class="timeline-node reveal-on-scroll relative pb-[44px] group">
+            <span class="w-[13px] h-[13px] rounded-full bg-timeline-rail dark:bg-slate-600 group-hover:bg-gdg-green absolute -left-[25px] sm:-left-[45px] top-2 ring-4 ring-white dark:ring-[#07090e] transition-all group-hover:scale-125"></span>
+            <div class="p-5 rounded-2xl bg-surface-track/70 dark:bg-[#11141d] border border-hairline dark:border-white/10 group-hover:border-gdg-green transition-colors">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                <h3 class="text-[19px] font-medium text-ink dark:text-white">14 Feb 2027 — Round 1 [Result Out]</h3>
+                <span class="font-mono text-xs px-2.5 py-0.5 rounded-full bg-gdg-green/10 text-gdg-green">09:00 AM IST</span>
+              </div>
+              <p class="text-[16px] text-ink-muted dark:text-slate-400 font-light">
+                Shortlisted teams from the PPT round are announced and invited to GLA University (AB-12).
+              </p>
+            </div>
+          </div>
+
+          <!-- Stage 5 -->
+          <div data-phase="campus" class="timeline-node reveal-on-scroll relative pb-[44px] group">
+            <span class="w-[13px] h-[13px] rounded-full bg-gdg-blue absolute -left-[25px] sm:-left-[45px] top-2 ring-4 ring-white dark:ring-[#07090e] transition-all group-hover:scale-125"></span>
+            <div class="p-5 rounded-2xl bg-surface-track/70 dark:bg-[#11141d] border border-hairline dark:border-white/10 group-hover:border-gdg-blue transition-colors">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                <h3 class="text-[19px] font-medium text-ink dark:text-white">15 Feb 2027 — Round 2 [36-Hour Hackathon Starts]</h3>
+                <span class="font-mono text-xs px-2.5 py-0.5 rounded-full bg-gdg-blue/15 text-gdg-blue">09:00 AM IST • AB-12</span>
+              </div>
+              <p class="text-[16px] text-ink-muted dark:text-slate-400 font-light">
+                Offline check-in at Academic Block 12 and kickoff of the continuous 36-hour coding marathon & mentoring rounds.
+              </p>
+            </div>
+          </div>
+
+          <!-- Stage 6 -->
+          <div data-phase="campus" class="timeline-node reveal-on-scroll relative pb-[44px] group">
+            <span class="w-[13px] h-[13px] rounded-full bg-timeline-rail dark:bg-slate-600 group-hover:bg-gdg-red absolute -left-[25px] sm:-left-[45px] top-2 ring-4 ring-white dark:ring-[#07090e] transition-all group-hover:scale-125"></span>
+            <div class="p-5 rounded-2xl bg-surface-track/70 dark:bg-[#11141d] border border-hairline dark:border-white/10 group-hover:border-gdg-red transition-colors">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                <h3 class="text-[19px] font-medium text-ink dark:text-white">16 Feb 2027 — 36H Code Freeze & Round 2 [Result Out]</h3>
+                <span class="font-mono text-xs px-2.5 py-0.5 rounded-full bg-gdg-red/15 text-gdg-red">09:00 PM IST • AB-12</span>
+              </div>
+              <p class="text-[16px] text-ink-muted dark:text-slate-400 font-light">
+                The 36-hour build clock concludes at 09:00 PM IST. Round 2 evaluation wraps up and Grand Finale finalists are announced.
+              </p>
+            </div>
+          </div>
+
+          <!-- Stage 7 -->
+          <div data-phase="campus" class="timeline-node reveal-on-scroll relative pb-[44px] group">
+            <span class="w-[13px] h-[13px] rounded-full bg-timeline-rail dark:bg-slate-600 group-hover:bg-gdg-yellow absolute -left-[25px] sm:-left-[45px] top-2 ring-4 ring-white dark:ring-[#07090e] transition-all group-hover:scale-125"></span>
+            <div class="p-5 rounded-2xl bg-surface-track/70 dark:bg-[#11141d] border border-hairline dark:border-white/10 group-hover:border-gdg-yellow transition-colors">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                <h3 class="text-[19px] font-medium text-ink dark:text-white">17 Feb 2027 — Round 3 [Grand Finale Jury Pitch]</h3>
+                <span class="font-mono text-xs px-2.5 py-0.5 rounded-full bg-gdg-yellow/15 text-amber-600 dark:text-gdg-yellow">09:00 AM IST • AB-12</span>
+              </div>
+              <p class="text-[16px] text-ink-muted dark:text-slate-400 font-light">
+                Finalist teams present live working demos and defend their architecture before the grand jury panel.
+              </p>
+            </div>
+          </div>
+
+          <!-- Stage 8 -->
+          <div data-phase="campus" class="timeline-node reveal-on-scroll relative pb-4 group">
+            <span class="w-[13px] h-[13px] rounded-full bg-gdg-green absolute -left-[25px] sm:-left-[45px] top-2 ring-4 ring-white dark:ring-[#07090e] transition-all group-hover:scale-125"></span>
+            <div class="p-5 rounded-2xl bg-surface-track/70 dark:bg-[#11141d] border border-hairline dark:border-white/10 group-hover:border-gdg-green transition-colors">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                <h3 class="text-[19px] font-medium text-ink dark:text-white">18 Feb 2027 — Final Result & Closing Ceremony</h3>
+                <span class="font-mono text-xs px-2.5 py-0.5 rounded-full bg-gdg-green/15 text-gdg-green">09:00 AM IST • AB-12</span>
+              </div>
+              <p class="text-[16px] text-ink-muted dark:text-slate-400 font-light">
+                Official declaration of 1st, 2nd, and 3rd place champions and distribution of the ₹2,00,000 prize pool.
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         5. SECTION 03: ₹2,00,000 PRIZE POOL (LIQUID HOVER COLOR-FILL CARDS!)
+         ===================================================================== -->
+    <section id="prizes" class="pt-[120px] md:pt-[150px]">
+      <div class="reveal-on-scroll max-w-[660px] mx-auto text-center mb-16">
+        <p class="arc-mono-eyebrow text-gdg-yellow mb-3">03 // PODIUM REWARDS</p>
+        <h2 class="arc-heading-lg text-ink-soft dark:text-white mb-4">₹2,00,000 Prize Pool.</h2>
+        <p class="text-[19px] leading-[29px] text-ink-muted dark:text-slate-400 font-light">
+          Hover over each podium tier below. The ₹2,00,000 pool is awarded across the top three winning teams on February 18.
+        </p>
+      </div>
+
+      <!-- 3 Podium Cards with Full Liquid Hover Fill & 3D Lift -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch">
+        
+        <!-- 1st Place Card (Fills with Liquid Gold/Amber on Hover) -->
+        <div class="prize-card prize-card-1 reveal-on-scroll delay-100 bg-surface-track dark:bg-[#11141d] border border-hairline dark:border-white/10 p-8 sm:p-10 flex flex-col justify-between cursor-pointer">
+          <div>
+            <div class="flex items-center justify-between mb-8">
+              <div class="prize-icon-ring w-14 h-14 rounded-2xl bg-amber-500/15 text-amber-500 flex items-center justify-center text-2xl font-serif font-bold transition-all duration-300">
+                01
+              </div>
+              <span class="prize-badge px-3.5 py-1 rounded-full bg-amber-500/15 border border-amber-500/30 font-mono text-xs text-amber-600 dark:text-amber-400 transition-colors">
+                CHAMPION • 1ST
+              </span>
+            </div>
+            <p class="prize-eyebrow arc-mono-eyebrow text-ink-eyebrow mb-2 transition-colors">OVERALL WINNER</p>
+            <h3 class="prize-title font-serif text-4xl sm:text-5xl font-semibold tracking-tight text-ink-soft dark:text-white mb-4 transition-colors">
+              1st Place
+            </h3>
+            <p class="prize-desc text-ink-muted dark:text-slate-400 text-[16.5px] leading-relaxed font-light transition-colors">
+              Crown jewel of Hacktopus ’27. Awarded to the team that ships the most complete, scalable, and impactful prototype during the 36-hour sprint.
+            </p>
+          </div>
+          <div class="prize-divider pt-8 mt-8 border-t border-hairline dark:border-white/10 flex items-center justify-between transition-colors">
+            <span class="prize-footer-text font-mono text-xs uppercase tracking-wider text-ink-subtle dark:text-slate-400">Tier I Share of ₹2L</span>
+            <span class="prize-amount font-serif italic text-xl font-semibold text-ink-soft dark:text-white">Gold Trophy + Cash</span>
+          </div>
+        </div>
+
+        <!-- 2nd Place Card (Fills with Liquid Electric GDG Blue on Hover) -->
+        <div class="prize-card prize-card-2 reveal-on-scroll delay-200 bg-surface-track dark:bg-[#11141d] border border-hairline dark:border-white/10 p-8 sm:p-10 flex flex-col justify-between cursor-pointer">
+          <div>
+            <div class="flex items-center justify-between mb-8">
+              <div class="prize-icon-ring w-14 h-14 rounded-2xl bg-gdg-blue/15 text-gdg-blue flex items-center justify-center text-2xl font-serif font-bold transition-all duration-300">
+                02
+              </div>
+              <span class="prize-badge px-3.5 py-1 rounded-full bg-gdg-blue/15 border border-gdg-blue/30 font-mono text-xs text-gdg-blue transition-colors">
+                RUNNER-UP • 2ND
+              </span>
+            </div>
+            <p class="prize-eyebrow arc-mono-eyebrow text-ink-eyebrow mb-2 transition-colors">FIRST RUNNER-UP</p>
+            <h3 class="prize-title font-serif text-4xl sm:text-5xl font-semibold tracking-tight text-ink-soft dark:text-white mb-4 transition-colors">
+              2nd Place
+            </h3>
+            <p class="prize-desc text-ink-muted dark:text-slate-400 text-[16.5px] leading-relaxed font-light transition-colors">
+              Honors outstanding system architecture, relentless 36-hour execution at AB-12, and a commanding Round 3 stage demonstration.
+            </p>
+          </div>
+          <div class="prize-divider pt-8 mt-8 border-t border-hairline dark:border-white/10 flex items-center justify-between transition-colors">
+            <span class="prize-footer-text font-mono text-xs uppercase tracking-wider text-ink-subtle dark:text-slate-400">Tier II Share of ₹2L</span>
+            <span class="prize-amount font-serif italic text-xl font-semibold text-ink-soft dark:text-white">Silver Plaque + Cash</span>
+          </div>
+        </div>
+
+        <!-- 3rd Place Card (Fills with Liquid Emerald GDG Green on Hover) -->
+        <div class="prize-card prize-card-3 reveal-on-scroll delay-300 bg-surface-track dark:bg-[#11141d] border border-hairline dark:border-white/10 p-8 sm:p-10 flex flex-col justify-between cursor-pointer">
+          <div>
+            <div class="flex items-center justify-between mb-8">
+              <div class="prize-icon-ring w-14 h-14 rounded-2xl bg-gdg-green/15 text-gdg-green flex items-center justify-center text-2xl font-serif font-bold transition-all duration-300">
+                03
+              </div>
+              <span class="prize-badge px-3.5 py-1 rounded-full bg-gdg-green/15 border border-gdg-green/30 font-mono text-xs text-gdg-green transition-colors">
+                PODIUM • 3RD
+              </span>
+            </div>
+            <p class="prize-eyebrow arc-mono-eyebrow text-ink-eyebrow mb-2 transition-colors">SECOND RUNNER-UP</p>
+            <h3 class="prize-title font-serif text-4xl sm:text-5xl font-semibold tracking-tight text-ink-soft dark:text-white mb-4 transition-colors">
+              3rd Place
+            </h3>
+            <p class="prize-desc text-ink-muted dark:text-slate-400 text-[16.5px] leading-relaxed font-light transition-colors">
+              Celebrates creative problem-solving, clean code craftsmanship, and real-world usability verified by our grand jury.
+            </p>
+          </div>
+          <div class="prize-divider pt-8 mt-8 border-t border-hairline dark:border-white/10 flex items-center justify-between transition-colors">
+            <span class="prize-footer-text font-mono text-xs uppercase tracking-wider text-ink-subtle dark:text-slate-400">Tier III Share of ₹2L</span>
+            <span class="prize-amount font-serif italic text-xl font-semibold text-ink-soft dark:text-white">Bronze Plaque + Cash</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         6. SECTION 04: DEDICATED PROBLEM STATEMENTS (THE 8 OCTOPUS DOSSIERS)
+         ===================================================================== -->
+    <section id="problems" class="pt-[120px] md:pt-[150px]">
+      <div class="reveal-on-scroll flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6">
+        <div class="max-w-xl">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gdg-blue/10 text-gdg-blue font-mono text-xs mb-3">
+            <span class="w-2 h-2 rounded-full bg-gdg-blue animate-ping"></span>
+            <span>04 // PROBLEM STATEMENTS</span>
+          </div>
+          <h2 class="arc-heading-lg text-ink-soft dark:text-white mb-3">
+            8 Tracks. Out Soon.
+          </h2>
+          <p class="text-[19px] leading-[28px] text-ink-muted dark:text-slate-400 font-light">
+            Hover over any encrypted dossier below to run a live cipher check. Official problem statements unlock ahead of Round 1 PPT submissions.
+          </p>
+        </div>
+        <button
+          type="button"
+          onclick="openNotifyModal('Problem Statements Release Alert')"
+          class="h-[52px] px-6 rounded-[12px] border border-ink dark:border-white text-ink dark:text-white hover:bg-primary hover:text-white dark:hover:bg-white dark:hover:text-black transition-all text-[16px] inline-flex items-center gap-2.5 shrink-0"
+        >
+          <span>Get Notified on Track Drop</span>
+          <span class="key-chip">P</span>
+        </button>
+      </div>
+
+      <!-- 8 Encrypted Track Cards (Interactive Cipher Scramble on Hover) -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <!-- Dossier 1 -->
+        <div class="interactive-card cipher-card reveal-on-scroll p-6 rounded-[24px] bg-surface-track dark:bg-[#11141d] border border-hairline dark:border-white/10 cursor-crosshair">
+          <div class="flex items-center justify-between mb-6">
+            <span class="font-mono text-xs text-gdg-blue">TENTACLE // 01</span>
+            <span class="px-2 py-0.5 rounded bg-black/5 dark:bg-white/10 font-mono text-[10px] text-ink-muted dark:text-slate-300">ENCRYPTED</span>
+          </div>
+          <h3 class="font-serif text-2xl font-semibold text-ink-soft dark:text-white mb-2">Domain Track I</h3>
+          <p class="cipher-text font-mono text-xs text-ink-muted dark:text-slate-400 mb-4" data-original="STATUS: REVEALING SOON">STATUS: REVEALING SOON</p>
+          <div class="w-full h-1.5 rounded-full bg-black/5 dark:bg-white/10 overflow-hidden">
+            <div class="w-1/3 h-full bg-gdg-blue"></div>
+          </div>
+        </div>
+
+        <!-- Dossier 2 -->
+        <div class="interactive-card cipher-card reveal-on-scroll delay-100 p-6 rounded-[24px] bg-surface-track dark:bg-[#11141d] border border-hairline dark:border-white/10 cursor-crosshair">
+          <div class="flex items-center justify-between mb-6">
+            <span class="font-mono text-xs text-gdg-red">TENTACLE // 02</span>
+            <span class="px-2 py-0.5 rounded bg-black/5 dark:bg-white/10 font-mono text-[10px] text-ink-muted dark:text-slate-300">ENCRYPTED</span>
+          </div>
+          <h3 class="font-serif text-2xl font-semibold text-ink-soft dark:text-white mb-2">Domain Track II</h3>
+          <p class="cipher-text font-mono text-xs text-ink-muted dark:text-slate-400 mb-4" data-original="STATUS: REVEALING SOON">STATUS: REVEALING SOON</p>
+          <div class="w-full h-1.5 rounded-full bg-black/5 dark:bg-white/10 overflow-hidden">
+            <div class="w-1/2 h-full bg-gdg-red"></div>
+          </div>
+        </div>
+
+        <!-- Dossier 3 -->
+        <div class="interactive-card cipher-card reveal-on-scroll delay-200 p-6 rounded-[24px] bg-surface-track dark:bg-[#11141d] border border-hairline dark:border-white/10 cursor-crosshair">
+          <div class="flex items-center justify-between mb-6">
+            <span class="font-mono text-xs text-gdg-yellow">TENTACLE // 03</span>
+            <span class="px-2 py-0.5 rounded bg-black/5 dark:bg-white/10 font-mono text-[10px] text-ink-muted dark:text-slate-300">ENCRYPTED</span>
+          </div>
+          <h3 class="font-serif text-2xl font-semibold text-ink-soft dark:text-white mb-2">Domain Track III</h3>
+          <p class="cipher-text font-mono text-xs text-ink-muted dark:text-slate-400 mb-4" data-original="STATUS: REVEALING SOON">STATUS: REVEALING SOON</p>
+          <div class="w-full h-1.5 rounded-full bg-black/5 dark:bg-white/10 overflow-hidden">
+            <div class="w-2/5 h-full bg-gdg-yellow"></div>
+          </div>
+        </div>
+
+        <!-- Dossier 4 -->
+        <div class="interactive-card cipher-card reveal-on-scroll delay-300 p-6 rounded-[24px] bg-surface-track dark:bg-[#11141d] border border-hairline dark:border-white/10 cursor-crosshair">
+          <div class="flex items-center justify-between mb-6">
+            <span class="font-mono text-xs text-gdg-green">TENTACLE // 04</span>
+            <span class="px-2 py-0.5 rounded bg-black/5 dark:bg-white/10 font-mono text-[10px] text-ink-muted dark:text-slate-300">ENCRYPTED</span>
+          </div>
+          <h3 class="font-serif text-2xl font-semibold text-ink-soft dark:text-white mb-2">Domain Track IV</h3>
+          <p class="cipher-text font-mono text-xs text-ink-muted dark:text-slate-400 mb-4" data-original="STATUS: REVEALING SOON">STATUS: REVEALING SOON</p>
+          <div class="w-full h-1.5 rounded-full bg-black/5 dark:bg-white/10 overflow-hidden">
+            <div class="w-3/5 h-full bg-gdg-green"></div>
+          </div>
+        </div>
+
+        <!-- Dossier 5 -->
+        <div class="interactive-card cipher-card reveal-on-scroll p-6 rounded-[24px] bg-surface-track dark:bg-[#11141d] border border-hairline dark:border-white/10 cursor-crosshair">
+          <div class="flex items-center justify-between mb-6">
+            <span class="font-mono text-xs text-gdg-blue">TENTACLE // 05</span>
+            <span class="px-2 py-0.5 rounded bg-black/5 dark:bg-white/10 font-mono text-[10px] text-ink-muted dark:text-slate-300">ENCRYPTED</span>
+          </div>
+          <h3 class="font-serif text-2xl font-semibold text-ink-soft dark:text-white mb-2">Domain Track V</h3>
+          <p class="cipher-text font-mono text-xs text-ink-muted dark:text-slate-400 mb-4" data-original="STATUS: REVEALING SOON">STATUS: REVEALING SOON</p>
+          <div class="w-full h-1.5 rounded-full bg-black/5 dark:bg-white/10 overflow-hidden">
+            <div class="w-2/4 h-full bg-gdg-blue"></div>
+          </div>
+        </div>
+
+        <!-- Dossier 6 -->
+        <div class="interactive-card cipher-card reveal-on-scroll delay-100 p-6 rounded-[24px] bg-surface-track dark:bg-[#11141d] border border-hairline dark:border-white/10 cursor-crosshair">
+          <div class="flex items-center justify-between mb-6">
+            <span class="font-mono text-xs text-gdg-red">TENTACLE // 06</span>
+            <span class="px-2 py-0.5 rounded bg-black/5 dark:bg-white/10 font-mono text-[10px] text-ink-muted dark:text-slate-300">ENCRYPTED</span>
+          </div>
+          <h3 class="font-serif text-2xl font-semibold text-ink-soft dark:text-white mb-2">Domain Track VI</h3>
+          <p class="cipher-text font-mono text-xs text-ink-muted dark:text-slate-400 mb-4" data-original="STATUS: REVEALING SOON">STATUS: REVEALING SOON</p>
+          <div class="w-full h-1.5 rounded-full bg-black/5 dark:bg-white/10 overflow-hidden">
+            <div class="w-1/3 h-full bg-gdg-red"></div>
+          </div>
+        </div>
+
+        <!-- Dossier 7 -->
+        <div class="interactive-card cipher-card reveal-on-scroll delay-200 p-6 rounded-[24px] bg-surface-track dark:bg-[#11141d] border border-hairline dark:border-white/10 cursor-crosshair">
+          <div class="flex items-center justify-between mb-6">
+            <span class="font-mono text-xs text-gdg-yellow">TENTACLE // 07</span>
+            <span class="px-2 py-0.5 rounded bg-black/5 dark:bg-white/10 font-mono text-[10px] text-ink-muted dark:text-slate-300">ENCRYPTED</span>
+          </div>
+          <h3 class="font-serif text-2xl font-semibold text-ink-soft dark:text-white mb-2">Domain Track VII</h3>
+          <p class="cipher-text font-mono text-xs text-ink-muted dark:text-slate-400 mb-4" data-original="STATUS: REVEALING SOON">STATUS: REVEALING SOON</p>
+          <div class="w-full h-1.5 rounded-full bg-black/5 dark:bg-white/10 overflow-hidden">
+            <div class="w-2/3 h-full bg-gdg-yellow"></div>
+          </div>
+        </div>
+
+        <!-- Dossier 8 -->
+        <div class="interactive-card cipher-card reveal-on-scroll delay-300 p-6 rounded-[24px] bg-surface-track dark:bg-[#11141d] border border-hairline dark:border-white/10 cursor-crosshair">
+          <div class="flex items-center justify-between mb-6">
+            <span class="font-mono text-xs text-gdg-green">TENTACLE // 08</span>
+            <span class="px-2 py-0.5 rounded bg-black/5 dark:bg-white/10 font-mono text-[10px] text-ink-muted dark:text-slate-300">OPEN TRACK</span>
+          </div>
+          <h3 class="font-serif text-2xl font-semibold text-ink-soft dark:text-white mb-2">Open Innovation</h3>
+          <p class="cipher-text font-mono text-xs text-ink-muted dark:text-slate-400 mb-4" data-original="STATUS: REVEALING SOON">STATUS: REVEALING SOON</p>
+          <div class="w-full h-1.5 rounded-full bg-black/5 dark:bg-white/10 overflow-hidden">
+            <div class="w-3/4 h-full bg-gdg-green"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =====================================================================
+       7. SECTION 05: DEDICATED HORIZONTAL MOVING SPONSORS MARQUEE (FULL-BLEED)
+       ===================================================================== -->
+  <section id="sponsors" class="pt-[120px] md:pt-[150px] overflow-hidden">
+    <div class="max-w-[1069px] mx-auto px-6 mb-12">
+      <div class="reveal-on-scroll flex flex-col md:flex-row md:items-end justify-between gap-6">
+        <div>
+          <p class="arc-mono-eyebrow text-gdg-green mb-3">05 // ECOSYSTEM & PARTNERS</p>
+          <h2 class="arc-heading-lg text-ink-soft dark:text-white mb-3">Sponsor Roster Out Soon.</h2>
+          <p class="text-[19px] leading-[28px] text-ink-muted dark:text-slate-400 font-light max-w-xl">
+            Our official Title, Platinum, and Ecosystem partners are currently being onboarded. Hover over the moving partner boxes below to pause the stream.
+          </p>
+        </div>
+        <button
+          type="button"
+          onclick="openNotifyModal('Sponsorship Prospectus Request')"
+          class="h-[52px] px-6 rounded-[12px] bg-primary dark:bg-white text-white dark:text-black hover:opacity-90 transition-all text-[16px] inline-flex items-center gap-2 shrink-0"
+        >
+          <span>Become a Sponsor</span>
+          <span>→</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Horizontal Moving Boxes Container (2 Opposite-Direction Streams) -->
+    <div class="marquee-container space-y-5 py-4 relative">
+      
+      <!-- Fade masks on left and right edges -->
+      <div class="pointer-events-none absolute inset-y-0 left-0 w-20 sm:w-40 z-10 bg-gradient-to-r from-[var(--bg-canvas)] to-transparent"></div>
+      <div class="pointer-events-none absolute inset-y-0 right-0 w-20 sm:w-40 z-10 bg-gradient-to-l from-[var(--bg-canvas)] to-transparent"></div>
+
+      <!-- Row 1: Moving Left Continuously -->
+      <div class="animate-marquee-left gap-5">
+        <!-- Duplicated set for seamless infinite loop -->
+        <div class="flex items-center gap-5 pr-5">
+          <div class="w-[290px] h-[135px] rounded-[24px] bg-surface-track dark:bg-[#11141d] border border-hairline dark:border-white/10 p-6 flex flex-col justify-between hover:border-gdg-blue transition-colors shrink-0">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-[11px] uppercase tracking-widest text-gdg-blue">TITLE SPONSOR</span>
+              <span class="w-2 h-2 rounded-full bg-gdg-blue animate-ping"></span>
+            </div>
+            <p class="font-serif italic text-2xl text-ink-soft dark:text-white">Revealing Soon</p>
+            <span class="font-mono text-[10px] text-ink-subtle">TIER 01 // LOCKED</span>
+          </div>
+
+          <div class="w-[290px] h-[135px] rounded-[24px] bg-surface-track dark:bg-[#11141d] border border-hairline dark:border-white/10 p-6 flex flex-col justify-between hover:border-gdg-red transition-colors shrink-0">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-[11px] uppercase tracking-widest text-gdg-red">PLATINUM PARTNER</span>
+              <span class="w-2 h-2 rounded-full bg-gdg-red"></span>
+            </div>
+            <p class="font-serif italic text-2xl text-ink-soft dark:text-white">Revealing Soon</p>
+            <span class="font-mono text-[10px] text-ink-subtle">TIER 02 // LOCKED</span>
+          </div>
+
+          <div class="w-[290px] h-[135px] rounded-[24px] bg-surface-track dark:bg-[#11141d] border border-hairline dark:border-white/10 p-6 flex flex-col justify-between hover:border-gdg-yellow transition-colors shrink-0">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-[11px] uppercase tracking-widest text-amber-500">CLOUD & AI PARTNER</span>
+              <span class="w-2 h-2 rounded-full bg-gdg-yellow"></span>
+            </div>
+            <p class="font-serif italic text-2xl text-ink-soft dark:text-white">Revealing Soon</p>
+            <span class="font-mono text-[10px] text-ink-subtle">TIER 03 // LOCKED</span>
+          </div>
+
+          <div class="w-[290px] h-[135px] rounded-[24px] bg-surface-track dark:bg-[#11141d] border border-hairline dark:border-white/10 p-6 flex flex-col justify-between hover:border-gdg-green transition-colors shrink-0">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-[11px] uppercase tracking-widest text-gdg-green">GOLD SPONSOR</span>
+              <span class="w-2 h-2 rounded-full bg-gdg-green"></span>
+            </div>
+            <p class="font-serif italic text-2xl text-ink-soft dark:text-white">Revealing Soon</p>
+            <span class="font-mono text-[10px] text-ink-subtle">TIER 04 // LOCKED</span>
+          </div>
+
+          <div class="w-[290px] h-[135px] rounded-[24px] bg-surface-track dark:bg-[#11141d] border border-hairline dark:border-white/10 p-6 flex flex-col justify-between hover:border-gdg-blue transition-colors shrink-0">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-[11px] uppercase tracking-widest text-gdg-blue">DEVTOOLS PARTNER</span>
+              <span class="w-2 h-2 rounded-full bg-gdg-blue"></span>
+            </div>
+            <p class="font-serif italic text-2xl text-ink-soft dark:text-white">Revealing Soon</p>
+            <span class="font-mono text-[10px] text-ink-subtle">TIER 05 // LOCKED</span>
+          </div>
+        </div>
+
+        <!-- Clone for Seamless Loop -->
+        <div class="flex items-center gap-5 pr-5" aria-hidden="true">
+          <div class="w-[290px] h-[135px] rounded-[24px] bg-surface-track dark:bg-[#11141d] border border-hairline dark:border-white/10 p-6 flex flex-col justify-between hover:border-gdg-blue transition-colors shrink-0">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-[11px] uppercase tracking-widest text-gdg-blue">TITLE SPONSOR</span>
+              <span class="w-2 h-2 rounded-full bg-gdg-blue"></span>
+            </div>
+            <p class="font-serif italic text-2xl text-ink-soft dark:text-white">Revealing Soon</p>
+            <span class="font-mono text-[10px] text-ink-subtle">TIER 01 // LOCKED</span>
+          </div>
+
+          <div class="w-[290px] h-[135px] rounded-[24px] bg-surface-track dark:bg-[#11141d] border border-hairline dark:border-white/10 p-6 flex flex-col justify-between hover:border-gdg-red transition-colors shrink-0">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-[11px] uppercase tracking-widest text-gdg-red">PLATINUM PARTNER</span>
+              <span class="w-2 h-2 rounded-full bg-gdg-red"></span>
+            </div>
+            <p class="font-serif italic text-2xl text-ink-soft dark:text-white">Revealing Soon</p>
+            <span class="font-mono text-[10px] text-ink-subtle">TIER 02 // LOCKED</span>
+          </div>
+
+          <div class="w-[290px] h-[135px] rounded-[24px] bg-surface-track dark:bg-[#11141d] border border-hairline dark:border-white/10 p-6 flex flex-col justify-between hover:border-gdg-yellow transition-colors shrink-0">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-[11px] uppercase tracking-widest text-amber-500">CLOUD & AI PARTNER</span>
+              <span class="w-2 h-2 rounded-full bg-gdg-yellow"></span>
+            </div>
+            <p class="font-serif italic text-2xl text-ink-soft dark:text-white">Revealing Soon</p>
+            <span class="font-mono text-[10px] text-ink-subtle">TIER 03 // LOCKED</span>
+          </div>
+
+          <div class="w-[290px] h-[135px] rounded-[24px] bg-surface-track dark:bg-[#11141d] border border-hairline dark:border-white/10 p-6 flex flex-col justify-between hover:border-gdg-green transition-colors shrink-0">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-[11px] uppercase tracking-widest text-gdg-green">GOLD SPONSOR</span>
+              <span class="w-2 h-2 rounded-full bg-gdg-green"></span>
+            </div>
+            <p class="font-serif italic text-2xl text-ink-soft dark:text-white">Revealing Soon</p>
+            <span class="font-mono text-[10px] text-ink-subtle">TIER 04 // LOCKED</span>
+          </div>
+
+          <div class="w-[290px] h-[135px] rounded-[24px] bg-surface-track dark:bg-[#11141d] border border-hairline dark:border-white/10 p-6 flex flex-col justify-between hover:border-gdg-blue transition-colors shrink-0">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-[11px] uppercase tracking-widest text-gdg-blue">DEVTOOLS PARTNER</span>
+              <span class="w-2 h-2 rounded-full bg-gdg-blue"></span>
+            </div>
+            <p class="font-serif italic text-2xl text-ink-soft dark:text-white">Revealing Soon</p>
+            <span class="font-mono text-[10px] text-ink-subtle">TIER 05 // LOCKED</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Row 2: Moving Right Continuously -->
+      <div class="animate-marquee-right gap-5">
+        <div class="flex items-center gap-5 pr-5">
+          <div class="w-[290px] h-[125px] rounded-[24px] bg-surface-track dark:bg-[#11141d] border border-dashed border-key-border dark:border-white/15 p-6 flex flex-col justify-between shrink-0">
+            <span class="font-mono text-[11px] uppercase tracking-widest text-ink-eyebrow">WEB3 & INFRA PARTNER</span>
+            <p class="font-serif text-xl text-ink-soft dark:text-white">Sponsor Slot Out Soon</p>
+          </div>
+          <div class="w-[290px] h-[125px] rounded-[24px] bg-surface-track dark:bg-[#11141d] border border-dashed border-key-border dark:border-white/15 p-6 flex flex-col justify-between shrink-0">
+            <span class="font-mono text-[11px] uppercase tracking-widest text-ink-eyebrow">PLATFORM PARTNER</span>
+            <p class="font-serif text-xl text-ink-soft dark:text-white">Sponsor Slot Out Soon</p>
+          </div>
+          <div class="w-[290px] h-[125px] rounded-[24px] bg-surface-track dark:bg-[#11141d] border border-dashed border-key-border dark:border-white/15 p-6 flex flex-col justify-between shrink-0">
+            <span class="font-mono text-[11px] uppercase tracking-widest text-ink-eyebrow">COMMUNITY PARTNER</span>
+            <p class="font-serif text-xl text-ink-soft dark:text-white">Sponsor Slot Out Soon</p>
+          </div>
+          <div class="w-[290px] h-[125px] rounded-[24px] bg-surface-track dark:bg-[#11141d] border border-dashed border-key-border dark:border-white/15 p-6 flex flex-col justify-between shrink-0">
+            <span class="font-mono text-[11px] uppercase tracking-widest text-ink-eyebrow">MEDIA & OUTREACH PARTNER</span>
+            <p class="font-serif text-xl text-ink-soft dark:text-white">Sponsor Slot Out Soon</p>
+          </div>
+          <div class="w-[290px] h-[125px] rounded-[24px] bg-surface-track dark:bg-[#11141d] border border-dashed border-key-border dark:border-white/15 p-6 flex flex-col justify-between shrink-0">
+            <span class="font-mono text-[11px] uppercase tracking-widest text-ink-eyebrow">DOMAIN REGISTER PARTNER</span>
+            <p class="font-serif text-xl text-ink-soft dark:text-white">Sponsor Slot Out Soon</p>
+          </div>
+        </div>
+
+        <!-- Clone for Seamless Loop -->
+        <div class="flex items-center gap-5 pr-5" aria-hidden="true">
+          <div class="w-[290px] h-[125px] rounded-[24px] bg-surface-track dark:bg-[#11141d] border border-dashed border-key-border dark:border-white/15 p-6 flex flex-col justify-between shrink-0">
+            <span class="font-mono text-[11px] uppercase tracking-widest text-ink-eyebrow">WEB3 & INFRA PARTNER</span>
+            <p class="font-serif text-xl text-ink-soft dark:text-white">Sponsor Slot Out Soon</p>
+          </div>
+          <div class="w-[290px] h-[125px] rounded-[24px] bg-surface-track dark:bg-[#11141d] border border-dashed border-key-border dark:border-white/15 p-6 flex flex-col justify-between shrink-0">
+            <span class="font-mono text-[11px] uppercase tracking-widest text-ink-eyebrow">PLATFORM PARTNER</span>
+            <p class="font-serif text-xl text-ink-soft dark:text-white">Sponsor Slot Out Soon</p>
+          </div>
+          <div class="w-[290px] h-[125px] rounded-[24px] bg-surface-track dark:bg-[#11141d] border border-dashed border-key-border dark:border-white/15 p-6 flex flex-col justify-between shrink-0">
+            <span class="font-mono text-[11px] uppercase tracking-widest text-ink-eyebrow">COMMUNITY PARTNER</span>
+            <p class="font-serif text-xl text-ink-soft dark:text-white">Sponsor Slot Out Soon</p>
+          </div>
+          <div class="w-[290px] h-[125px] rounded-[24px] bg-surface-track dark:bg-[#11141d] border border-dashed border-key-border dark:border-white/15 p-6 flex flex-col justify-between shrink-0">
+            <span class="font-mono text-[11px] uppercase tracking-widest text-ink-eyebrow">MEDIA & OUTREACH PARTNER</span>
+            <p class="font-serif text-xl text-ink-soft dark:text-white">Sponsor Slot Out Soon</p>
+          </div>
+          <div class="w-[290px] h-[125px] rounded-[24px] bg-surface-track dark:bg-[#11141d] border border-dashed border-key-border dark:border-white/15 p-6 flex flex-col justify-between shrink-0">
+            <span class="font-mono text-[11px] uppercase tracking-widest text-ink-eyebrow">DOMAIN REGISTER PARTNER</span>
+            <p class="font-serif text-xl text-ink-soft dark:text-white">Sponsor Slot Out Soon</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       8. SECTION 06: DEDICATED GDG GLAU ORGANIZING TEAM SECTION
+       ===================================================================== -->
+  <section id="team" class="max-w-[1069px] mx-auto px-6 pt-[120px] md:pt-[150px]">
+    <div class="reveal-on-scroll max-w-[660px] mx-auto text-center mb-16">
+      <p class="arc-mono-eyebrow text-gdg-red mb-3">06 // COMMAND COUNCIL</p>
+      <h2 class="arc-heading-lg text-ink-soft dark:text-white mb-4">
+        GDG GLAU Organizing Team.
+      </h2>
+      <p class="text-[19px] leading-[29px] text-ink-muted dark:text-slate-400 font-light">
+        Presented by Google Developer Group on Campus — GLA University, Mathura. Official 2026–27 council profiles will be unveiled shortly.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      
+      <!-- Role Card 1 -->
+      <div class="interactive-card reveal-on-scroll p-7 rounded-[28px] bg-surface-track dark:bg-[#11141d] border border-hairline dark:border-white/10 flex flex-col justify-between">
+        <div class="flex items-center gap-4 mb-6">
+          <div class="w-14 h-14 rounded-2xl bg-gdg-blue/15 border border-gdg-blue/30 flex items-center justify-center font-mono text-lg font-medium text-gdg-blue">
+            FP
+          </div>
+          <div>
+            <p class="font-mono text-[11px] uppercase tracking-widest text-gdg-blue">INSTITUTIONAL PATRON</p>
+            <h3 class="font-serif text-2xl font-semibold text-ink-soft dark:text-white">Faculty Coordinator</h3>
+          </div>
+        </div>
+        <p class="text-sm text-ink-muted dark:text-slate-400 font-light mb-6">
+          Guiding academic excellence and campus operations at Academic Block 12, GLA University.
+        </p>
+        <div class="pt-4 border-t border-hairline dark:border-white/10 flex items-center justify-between font-mono text-xs text-ink-subtle">
+          <span>GLA UNIVERSITY</span>
+          <span class="text-gdg-blue">ANNOUNCING SOON</span>
+        </div>
+      </div>
+
+      <!-- Role Card 2 -->
+      <div class="interactive-card reveal-on-scroll delay-100 p-7 rounded-[28px] bg-surface-track dark:bg-[#11141d] border border-hairline dark:border-white/10 flex flex-col justify-between">
+        <div class="flex items-center gap-4 mb-6">
+          <div class="w-14 h-14 rounded-2xl bg-gdg-red/15 border border-gdg-red/30 flex items-center justify-center font-mono text-lg font-medium text-gdg-red">
+            GL
+          </div>
+          <div>
+            <p class="font-mono text-[11px] uppercase tracking-widest text-gdg-red">CHAPTER HEAD</p>
+            <h3 class="font-serif text-2xl font-semibold text-ink-soft dark:text-white">GDG Organizer / Lead</h3>
+          </div>
+        </div>
+        <p class="text-sm text-ink-muted dark:text-slate-400 font-light mb-6">
+          Spearheading Hacktopus ’27 vision, community partnerships, and overall hackathon execution.
+        </p>
+        <div class="pt-4 border-t border-hairline dark:border-white/10 flex items-center justify-between font-mono text-xs text-ink-subtle">
+          <span>GDG ON CAMPUS</span>
+          <span class="text-gdg-red">ANNOUNCING SOON</span>
+        </div>
+      </div>
+
+      <!-- Role Card 3 -->
+      <div class="interactive-card reveal-on-scroll delay-200 p-7 rounded-[28px] bg-surface-track dark:bg-[#11141d] border border-hairline dark:border-white/10 flex flex-col justify-between">
+        <div class="flex items-center gap-4 mb-6">
+          <div class="w-14 h-14 rounded-2xl bg-gdg-yellow/15 border border-gdg-yellow/30 flex items-center justify-center font-mono text-lg font-medium text-amber-500">
+            TL
+          </div>
+          <div>
+            <p class="font-mono text-[11px] uppercase tracking-widest text-amber-500">ENGINEERING</p>
+            <h3 class="font-serif text-2xl font-semibold text-ink-soft dark:text-white">Technical & Web Leads</h3>
+          </div>
+        </div>
+        <p class="text-sm text-ink-muted dark:text-slate-400 font-light mb-6">
+          Architecting problem statements, repository verification, and Round 1–3 scoring pipelines.
+        </p>
+        <div class="pt-4 border-t border-hairline dark:border-white/10 flex items-center justify-between font-mono text-xs text-ink-subtle">
+          <span>TECH COUNCIL</span>
+          <span class="text-amber-500">ANNOUNCING SOON</span>
+        </div>
+      </div>
+
+      <!-- Role Card 4 -->
+      <div class="interactive-card reveal-on-scroll p-7 rounded-[28px] bg-surface-track dark:bg-[#11141d] border border-hairline dark:border-white/10 flex flex-col justify-between">
+        <div class="flex items-center gap-4 mb-6">
+          <div class="w-14 h-14 rounded-2xl bg-gdg-green/15 border border-gdg-green/30 flex items-center justify-center font-mono text-lg font-medium text-gdg-green">
+            OP
+          </div>
+          <div>
+            <p class="font-mono text-[11px] uppercase tracking-widest text-gdg-green">LOGISTICS</p>
+            <h3 class="font-serif text-2xl font-semibold text-ink-soft dark:text-white">Operations & Venue Leads</h3>
+          </div>
+        </div>
+        <p class="text-sm text-ink-muted dark:text-slate-400 font-light mb-6">
+          Managing the 36-hour floor experience, check-ins, and lab infrastructure inside AB-12.
+        </p>
+        <div class="pt-4 border-t border-hairline dark:border-white/10 flex items-center justify-between font-mono text-xs text-ink-subtle">
+          <span>AB-12 FLOOR</span>
+          <span class="text-gdg-green">ANNOUNCING SOON</span>
+        </div>
+      </div>
+
+      <!-- Role Card 5 -->
+      <div class="interactive-card reveal-on-scroll delay-100 p-7 rounded-[28px] bg-surface-track dark:bg-[#11141d] border border-hairline dark:border-white/10 flex flex-col justify-between">
+        <div class="flex items-center gap-4 mb-6">
+          <div class="w-14 h-14 rounded-2xl bg-gdg-blue/15 border border-gdg-blue/30 flex items-center justify-center font-mono text-lg font-medium text-gdg-blue">
+            DS
+          </div>
+          <div>
+            <p class="font-mono text-[11px] uppercase tracking-widest text-gdg-blue">BRAND & EXPERIENCE</p>
+            <h3 class="font-serif text-2xl font-semibold text-ink-soft dark:text-white">Design & Creative Leads</h3>
+          </div>
+        </div>
+        <p class="text-sm text-ink-muted dark:text-slate-400 font-light mb-6">
+          Crafting the visual identity, stage aesthetics, and hacker swag experience for Hacktopus.
+        </p>
+        <div class="pt-4 border-t border-hairline dark:border-white/10 flex items-center justify-between font-mono text-xs text-ink-subtle">
+          <span>CREATIVE STUDIO</span>
+          <span class="text-gdg-blue">ANNOUNCING SOON</span>
+        </div>
+      </div>
+
+      <!-- Role Card 6 -->
+      <div class="interactive-card reveal-on-scroll delay-200 p-7 rounded-[28px] bg-surface-track dark:bg-[#11141d] border border-hairline dark:border-white/10 flex flex-col justify-between">
+        <div class="flex items-center gap-4 mb-6">
+          <div class="w-14 h-14 rounded-2xl bg-gdg-red/15 border border-gdg-red/30 flex items-center justify-center font-mono text-lg font-medium text-gdg-red">
+            PR
+          </div>
+          <div>
+            <p class="font-mono text-[11px] uppercase tracking-widest text-gdg-red">SPONSORSHIPS & PR</p>
+            <h3 class="font-serif text-2xl font-semibold text-ink-soft dark:text-white">Outreach & Corporate Leads</h3>
+          </div>
+        </div>
+        <p class="text-sm text-ink-muted dark:text-slate-400 font-light mb-6">
+          Driving industry alliances, mentor onboarding, and university developer relations.
+        </p>
+        <div class="pt-4 border-t border-hairline dark:border-white/10 flex items-center justify-between font-mono text-xs text-ink-subtle">
+          <span>PARTNERSHIPS</span>
+          <span class="text-gdg-red">ANNOUNCING SOON</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       9. SECTION 07: FAQ ACCORDION
+       ===================================================================== -->
+  <section id="faq" class="max-w-[1069px] mx-auto px-6 pt-[120px] md:pt-[150px]">
+    <div class="reveal-on-scroll max-w-[660px] mb-12">
+      <p class="arc-mono-eyebrow text-ink-eyebrow mb-3">07 // FREQUENTLY ASKED QUESTIONS</p>
+      <h2 class="arc-heading-lg text-ink-soft dark:text-white">Questions & Rules</h2>
+    </div>
+
+    <div class="reveal-on-scroll border-t border-hairline dark:border-white/10">
+      
+      <div class="faq-item border-b border-hairline dark:border-white/10">
+        <button type="button" class="faq-trigger w-full h-[78px] py-6 flex items-center justify-between text-left focus:outline-none group">
+          <span class="text-[20px] sm:text-[22px] text-ink dark:text-white font-light group-hover:text-gdg-blue transition-colors">
+            When does registration open and how much does it cost?
+          </span>
+          <svg class="faq-chevron w-5 h-5 text-ink-muted transition-transform duration-300 shrink-0 ml-4" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+          </svg>
+        </button>
+        <div class="faq-content max-w-[620px] text-[17px] leading-[25px] text-ink-muted dark:text-slate-400 font-light space-y-2">
+          <p>
+            Registration opens on <strong class="text-ink dark:text-white font-normal">December 25, 2026 at 09:00 AM IST</strong> and closes on <strong class="text-ink dark:text-white font-normal">February 10, 2027</strong>. The registration fee is <strong class="text-ink dark:text-white font-normal">₹59 per team</strong>.
+          </p>
+        </div>
+      </div>
+
+      <div class="faq-item border-b border-hairline dark:border-white/10">
+        <button type="button" class="faq-trigger w-full h-[78px] py-6 flex items-center justify-between text-left focus:outline-none group">
+          <span class="text-[20px] sm:text-[22px] text-ink dark:text-white font-light group-hover:text-gdg-blue transition-colors">
+            What is the allowed team size?
+          </span>
+          <svg class="faq-chevron w-5 h-5 text-ink-muted transition-transform duration-300 shrink-0 ml-4" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+          </svg>
+        </button>
+        <div class="faq-content max-w-[620px] text-[17px] leading-[25px] text-ink-muted dark:text-slate-400 font-light space-y-2">
+          <p>
+            You can participate solo (<strong class="text-ink dark:text-white font-normal">1 member</strong>) or in a team of up to <strong class="text-ink dark:text-white font-normal">4 members</strong> (1–4 members allowed).
+          </p>
+        </div>
+      </div>
+
+      <div class="faq-item border-b border-hairline dark:border-white/10">
+        <button type="button" class="faq-trigger w-full h-[78px] py-6 flex items-center justify-between text-left focus:outline-none group">
+          <span class="text-[20px] sm:text-[22px] text-ink dark:text-white font-light group-hover:text-gdg-blue transition-colors">
+            Is food included in the ₹59 registration pass?
+          </span>
+          <svg class="faq-chevron w-5 h-5 text-ink-muted transition-transform duration-300 shrink-0 ml-4" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+          </svg>
+        </button>
+        <div class="faq-content max-w-[620px] text-[17px] leading-[25px] text-ink-muted dark:text-slate-400 font-light space-y-2">
+          <p>
+            <strong class="text-ink dark:text-white font-normal">No, food is not provided</strong> in the ₹59 registration fee. However, GLA University’s campus food courts and cafeterias near Academic Block 12 (AB-12) will be accessible for participants to purchase meals and refreshments.
+          </p>
+        </div>
+      </div>
+
+      <div class="faq-item border-b border-hairline dark:border-white/10">
+        <button type="button" class="faq-trigger w-full h-[78px] py-6 flex items-center justify-between text-left focus:outline-none group">
+          <span class="text-[20px] sm:text-[22px] text-ink dark:text-white font-light group-hover:text-gdg-blue transition-colors">
+            Where is the offline venue located?
+          </span>
+          <svg class="faq-chevron w-5 h-5 text-ink-muted transition-transform duration-300 shrink-0 ml-4" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+          </svg>
+        </button>
+        <div class="faq-content max-w-[620px] text-[17px] leading-[25px] text-ink-muted dark:text-slate-400 font-light space-y-2">
+          <p>
+            The 36-hour hackathon (Round 2) and Finale Jury Pitch (Round 3) take place at <strong class="text-ink dark:text-white font-normal">Academic Block 12 (AB-12), GLA University, Mathura</strong> starting February 15, 2027 at 09:00 AM IST.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       10. EDITORIAL FOOTER
+       ===================================================================== -->
+  <footer class="pt-[110px] pb-[150px] px-6 text-center">
+    <div class="max-w-[1069px] mx-auto flex flex-col items-center reveal-on-scroll">
+      <div class="flex items-center gap-1.5 mb-6" aria-hidden="true">
+        <span class="w-2.5 h-2.5 rounded-full bg-gdg-blue"></span>
+        <span class="w-2.5 h-2.5 rounded-full bg-gdg-red"></span>
+        <span class="w-2.5 h-2.5 rounded-full bg-gdg-yellow"></span>
+        <span class="w-2.5 h-2.5 rounded-full bg-gdg-green"></span>
+      </div>
+      <p class="arc-mono-eyebrow text-ink-eyebrow mb-3">PRESENTED BY</p>
+      <h2 class="font-serif text-3xl sm:text-5xl font-semibold tracking-tight text-ink-soft dark:text-white mb-3">
+        Google Developer Group — GLA University, Mathura
+      </h2>
+      <p class="text-[16px] text-ink-subtle dark:text-slate-400 font-light mb-8">
+        Academic Block 12 (AB-12) • 17km Stone, NH-19, Mathura-Delhi Road, UP 281406
+      </p>
+      <div class="flex flex-wrap items-center justify-center gap-3 font-mono text-xs text-ink-eyebrow">
+        <span>Press <span class="key-chip">D</span> Dark/Light Mode</span>
+        <span>•</span>
+        <span>Press <span class="key-chip">R</span> Pre-Register</span>
+        <span>•</span>
+        <span>Press <span class="key-chip">T</span> Timeline</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       11. STICKY BOTTOM REGISTRATION BAR
+       ===================================================================== -->
+  <div class="fixed bottom-0 inset-x-0 z-50 bg-white/95 dark:bg-[#0b0e17]/95 backdrop-blur-xl border-t border-hairline dark:border-white/10 shadow-2xl h-auto sm:h-[104px] py-4 sm:py-0 px-6 sm:px-8 flex items-center">
+    <div class="max-w-[1069px] w-full mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+      
+      <div class="text-center sm:text-left">
+        <div class="flex items-center justify-center sm:justify-start gap-2.5">
+          <span class="w-2 h-2 rounded-full bg-gdg-green animate-ping" aria-hidden="true"></span>
+          <p class="text-[18px] sm:text-[20px] text-ink dark:text-white font-normal">
+            Hacktopus ’27 Registration Portal
+          </p>
+        </div>
+        <p class="text-[14px] text-ink-subtle dark:text-slate-400 font-light">
+          Opens 25 Dec 2026, 09:00 AM IST • ₹59 Pass • 1–4 Members • GLA University (AB-12)
+        </p>
+      </div>
+
+      <div class="flex items-center gap-3 w-full sm:w-auto justify-center">
+        <button
+          type="button"
+          onclick="toggleTheme()"
+          class="hidden md:inline-flex items-center gap-2 px-4 h-[54px] rounded-[12px] border border-hairline dark:border-white/15 text-ink-subtle dark:text-slate-300 hover:text-ink dark:hover:text-white text-sm font-mono transition-colors"
+        >
+          <span id="bar-theme-icon">🌙</span>
+          <span>Theme</span>
+        </button>
+
+        <button
+          type="button"
+          onclick="openNotifyModal('Registration Portal Launch (Dec 25)')"
+          class="bg-primary dark:bg-white text-white dark:text-black hover:opacity-90 rounded-[12px] h-[52px] sm:h-[56px] px-6 text-[16px] sm:text-[17px] font-normal inline-flex items-center justify-center gap-2.5 transition-all shadow-md"
+        >
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <polyline points="16 18 22 12 16 6"></polyline>
+            <polyline points="8 6 2 12 8 18"></polyline>
+          </svg>
+          <span>Registration Revealing Soon</span>
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       12. NOTIFICATION / PROSPECTUS MODAL
+       ===================================================================== -->
+  <div id="notify-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="bg-white dark:bg-[#11141d] border border-hairline dark:border-white/15 rounded-[28px] max-w-md w-full p-8 relative shadow-2xl">
+      <button type="button" onclick="closeNotifyModal()" aria-label="Close modal" class="absolute top-6 right-6 text-ink-subtle hover:text-ink dark:hover:text-white">
+        ✕
+      </button>
+      <p class="arc-mono-eyebrow text-gdg-blue mb-2">GDG GLAU // PRIORITY DISPATCH</p>
+      <h3 id="modal-title" class="font-serif text-3xl font-semibold text-ink-soft dark:text-white mb-2">
+        Registration Page Revealing Soon
+      </h3>
+      <p class="text-[15.5px] text-ink-muted dark:text-slate-400 font-light mb-6">
+        Drop your email below to receive an instant link the moment the portal unlocks on <strong>25 December 2026 at 09:00 AM IST</strong>.
+      </p>
+      <form id="notify-form" class="space-y-4">
+        <input
+          id="hacker-email"
+          type="email"
+          required
+          placeholder="you@gla.ac.in"
+          class="w-full h-[52px] px-4 rounded-[12px] bg-transparent border border-key-border dark:border-white/20 text-ink dark:text-white focus:outline-none focus:border-gdg-blue text-[16px]"
+        />
+        <button
+          type="submit"
+          class="w-full h-[52px] rounded-[12px] bg-gdg-blue text-white text-[16px] font-medium hover:bg-blue-600 transition-colors"
+        >
+          Notify Me First
+        </button>
+      </form>
+      <p id="notify-success" class="hidden mt-4 text-sm font-mono text-gdg-green text-center">
+        ✨ You're on the priority list for Hacktopus ’27!
+      </p>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       JAVASCRIPT: DARK MODE, SCROLL REVEALS, LASER TIMELINE, CIPHER SCRAMBLE
+       ===================================================================== -->
+  <script>
+    // 1. Dark Mode Toggle with Persistence
+    const htmlEl = document.documentElement;
+    function updateThemeUI(isDark) {
+      const icon = isDark ? '☀️' : '🌙';
+      const label = isDark ? 'Light Mode' : 'Dark Mode';
+      document.getElementById('theme-icon').textContent = icon;
+      document.getElementById('theme-label').textContent = label;
+      document.getElementById('nav-theme-icon').textContent = icon;
+      const barIcon = document.getElementById('bar-theme-icon');
+      if (barIcon) barIcon.textContent = icon;
+    }
+
+    function toggleTheme() {
+      const isDark = htmlEl.classList.toggle('dark');
+      localStorage.setItem('hacktopus_theme', isDark ? 'dark' : 'light');
+      updateThemeUI(isDark);
+    }
+
+    // Initialize saved theme
+    if (localStorage.getItem('hacktopus_theme') === 'dark') {
+      htmlEl.classList.add('dark');
+      updateThemeUI(true);
+    }
+
+    // 2. Hero Invitation Letter Expand/Collapse
+    const toggleLetterBtn = document.getElementById('toggle-letter-btn');
+    const manifestoLetter = document.getElementById('manifesto-letter');
+    const letterChevron = document.getElementById('letter-chevron');
+
+    toggleLetterBtn.addEventListener('click', () => {
+      const isExpanded = manifestoLetter.classList.toggle('expanded');
+      toggleLetterBtn.setAttribute('aria-expanded', String(isExpanded));
+      letterChevron.style.transform = isExpanded ? 'rotate(180deg)' : 'rotate(0deg)';
+    });
+
+    // 3. Live Countdown to Dec 25, 2026 09:00:00 IST
+    const regOpenTimestamp = new Date('2026-12-25T09:00:00+05:30').getTime();
+    const hackStartTimestamp = new Date('2027-02-15T09:00:00+05:30').getTime();
+
+    function updateCountdown() {
+      const now = Date.now();
+      const target = now < regOpenTimestamp ? regOpenTimestamp : hackStartTimestamp;
+      const diff = Math.max(0, target - now);
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const mins = Math.floor((diff / 1000 / 60) % 60);
+      const secs = Math.floor((diff / 1000) % 60);
+
+      document.getElementById('cd-days').textContent = String(days).padStart(2, '0');
+      document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
+      document.getElementById('cd-mins').textContent = String(mins).padStart(2, '0');
+      document.getElementById('cd-secs').textContent = String(secs).padStart(2, '0');
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // 4. IntersectionObserver for Scroll-Reveal Animations
+    const revealElements = document.querySelectorAll('.reveal-on-scroll');
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+    revealElements.forEach(el => revealObserver.observe(el));
+
+    // 5. Scroll Progress Bar + Self-Drawing Timeline Laser Rail
+    const scrollProgress = document.getElementById('scroll-progress');
+    const timelineContainer = document.getElementById('timeline-container');
+    const timelineLaser = document.getElementById('timeline-laser');
+
+    window.addEventListener('scroll', () => {
+      // Top progress bar
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const scrolledPct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      scrollProgress.style.width = scrolledPct + '%';
+
+      // Timeline laser rail fill based on viewport scroll
+      if (timelineContainer && timelineLaser) {
+        const rect = timelineContainer.getBoundingClientRect();
+        const windowHalf = window.innerHeight * 0.65;
+        if (rect.top < windowHalf) {
+          const fillHeight = Math.min(rect.height - 24, Math.max(0, windowHalf - rect.top));
+          timelineLaser.style.height = fillHeight + 'px';
+        } else {
+          timelineLaser.style.height = '0px';
+        }
+      }
+    }, { passive: true });
+
+    // 6. Cryptographic Cipher Scramble on Problem Statement Cards
+    const glyphs = '01X#%&*+<>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+    document.querySelectorAll('.cipher-card').forEach(card => {
+      const textEl = card.querySelector('.cipher-text');
+      const finalStr = 'UNLOCKS BEFORE ROUND 1';
+      let interval = null;
+
+      card.addEventListener('mouseenter', () => {
+        let iteration = 0;
+        clearInterval(interval);
+        interval = setInterval(() => {
+          textEl.textContent = finalStr
+            .split('')
+            .map((letter, idx) => {
+              if (idx < iteration) return finalStr[idx];
+              return glyphs[Math.floor(Math.random() * glyphs.length)];
+            })
+            .join('');
+          if (iteration >= finalStr.length) clearInterval(interval);
+          iteration += 1;
+        }, 25);
+      });
+
+      card.addEventListener('mouseleave', () => {
+        clearInterval(interval);
+        textEl.textContent = textEl.getAttribute('data-original');
+      });
+    });
+
+    // 7. Interactive Spotlight Mouse Tracking on Cards
+    document.querySelectorAll('.interactive-card').forEach(card => {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+        card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+      });
+    });
+
+    // 8. Timeline Phase Filter
+    const filterBtns = document.querySelectorAll('.tl-filter-btn');
+    const timelineNodes = document.querySelectorAll('.timeline-node');
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const filter = btn.getAttribute('data-filter');
+        filterBtns.forEach(b => {
+          b.className = 'tl-filter-btn text-ink-inactive dark:text-slate-400 hover:text-ink dark:hover:text-white text-[13px] rounded-full px-3.5 h-[32px] transition-all';
+        });
+        btn.className = 'tl-filter-btn bg-primary dark:bg-white text-white dark:text-black text-[13px] rounded-full px-3.5 h-[32px] transition-all';
+
+        timelineNodes.forEach(node => {
+          const phase = node.getAttribute('data-phase');
+          node.style.display = (filter === 'all' || filter === phase) ? 'block' : 'none';
+        });
+      });
+    });
+
+    // 9. FAQ Accordion
+    document.querySelectorAll('.faq-trigger').forEach(trigger => {
+      trigger.addEventListener('click', () => {
+        trigger.parentElement.classList.toggle('open');
+      });
+    });
+
+    // 10. Modal Logic & Keyboard Shortcuts (D = Dark Mode, R = Register, T = Timeline, P = Problems)
+    const notifyModal = document.getElementById('notify-modal');
+    const modalTitle = document.getElementById('modal-title');
+    const notifyForm = document.getElementById('notify-form');
+    const notifySuccess = document.getElementById('notify-success');
+
+    function openNotifyModal(titleText) {
+      modalTitle.textContent = titleText;
+      notifySuccess.classList.add('hidden');
+      notifyModal.classList.remove('hidden');
+      notifyModal.classList.add('flex');
+      document.getElementById('hacker-email').focus();
+    }
+
+    function closeNotifyModal() {
+      notifyModal.classList.add('hidden');
+      notifyModal.classList.remove('flex');
+    }
+
+    notifyForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      notifySuccess.classList.remove('hidden');
+      notifyForm.reset();
+      setTimeout(closeNotifyModal, 1600);
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
+      const key = e.key.toLowerCase();
+      if (key === 'd') {
+        toggleTheme();
+      } else if (key === 'r') {
+        e.preventDefault();
+        openNotifyModal('Registration Portal Launch (Dec 25)');
+      } else if (key === 't') {
+        document.getElementById('timeline').scrollIntoView({ behavior: 'smooth' });
+      } else if (key === 'p') {
+        document.getElementById('problems').scrollIntoView({ behavior: 'smooth' });
+      } else if (e.key === 'Escape') {
+        closeNotifyModal();
+      }
+    });
+  </script>
+</body>
+</html>
